@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,6 +33,8 @@
             gap: 14px;
             cursor: pointer;
             user-select: none;
+            text-decoration: none;
+            color: #ffffff;
         }
 
         .logo-badge {
@@ -53,11 +56,73 @@
             color: #ffffff;
         }
 
-            .logo-text span {
-                color: #00d2ff;
-            }
+        .logo-text span {
+            color: #00d2ff;
+        }
 
-        /* Układ dwukolumnowy: pasek filtrowania po lewej, treść po prawej */
+        .nav-tabs {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-tabs a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 15px;
+            font-weight: 600;
+            padding: 8px 4px;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-tabs a:hover {
+            color: #ffffff;
+        }
+
+        .nav-tabs a.aktywna {
+            color: #ffffff;
+            border-bottom-color: #00d2ff;
+        }
+
+        .auth-nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .avatar-pill:hover {
+            background: rgba(255, 255, 255, 0.26);
+        }
+
+        .btn-nav {
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-nav:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
         .page-layout {
             max-width: 1120px;
             margin: 30px auto;
@@ -88,9 +153,9 @@
             margin-bottom: 20px;
         }
 
-            .naglowek-tablicy h1 {
-                margin: 0;
-            }
+        .naglowek-tablicy h1 {
+            margin: 0;
+        }
 
         #btn-dodaj {
             background: #f5a041;
@@ -100,9 +165,9 @@
             margin: 0;
         }
 
-            #btn-dodaj:hover {
-                background: #e08f30;
-            }
+        #btn-dodaj:hover {
+            background: #e08f30;
+        }
 
         .filtr-box,
         .formularz-box {
@@ -110,32 +175,32 @@
             padding: 18px;
             border-radius: 8px;
             margin-bottom: 20px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
 
-            .filtr-box h2 {
-                margin: 0 0 14px 0;
-                font-size: 18px;
-                color: #2c4a7c;
-                border-bottom: 1px solid #eceef2;
-                padding-bottom: 10px;
-            }
+        .filtr-box h2 {
+            margin: 0 0 14px 0;
+            font-size: 18px;
+            color: #2c4a7c;
+            border-bottom: 1px solid #eceef2;
+            padding-bottom: 10px;
+        }
 
         .sekcja-filtrow {
             margin-bottom: 16px;
         }
 
-            .sekcja-filtrow:last-child {
-                margin-bottom: 0;
-            }
+        .sekcja-filtrow:last-child {
+            margin-bottom: 0;
+        }
 
-            .sekcja-filtrow label {
-                font-weight: bold;
-                display: block;
-                margin-bottom: 8px;
-                font-size: 14px;
-                color: #333;
-            }
+        .sekcja-filtrow label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #333;
+        }
 
         .lista-filtrow {
             display: flex;
@@ -143,13 +208,13 @@
             gap: 6px;
         }
 
-            .lista-filtrow button {
-                width: 100%;
-                text-align: left;
-                margin: 0;
-                padding: 8px 12px;
-                font-size: 14px;
-            }
+        .lista-filtrow button {
+            width: 100%;
+            text-align: left;
+            margin: 0;
+            padding: 8px 12px;
+            font-size: 14px;
+        }
 
         button {
             background: #2c4a7c;
@@ -162,53 +227,45 @@
             margin-bottom: 5px;
         }
 
-            button:hover {
-                background: #1f3860;
-            }
+        button:hover {
+            background: #1f3860;
+        }
 
-            button:focus-visible,
-            input:focus-visible,
-            select:focus-visible,
-            textarea:focus-visible {
-                outline: 2px solid #00d2ff;
-                outline-offset: 2px;
-            }
+        button.aktywny {
+            background: #f5a041;
+            color: #1a1a2e;
+            font-weight: bold;
+        }
 
-            button.aktywny {
-                background: #f5a041;
-                color: #1a1a2e;
-                font-weight: bold;
-            }
+        button.aktywny:hover {
+            background: #e08f30;
+        }
 
-                button.aktywny:hover {
-                    background: #e08f30;
-                }
+        button:disabled {
+            background: #9aa9c4;
+            cursor: not-allowed;
+        }
 
-            button:disabled {
-                background: #9aa9c4;
-                cursor: not-allowed;
-            }
+        button.drugorzedny {
+            background: #e4e6eb;
+            color: #222;
+        }
 
-            button.drugorzedny {
-                background: #e4e6eb;
-                color: #222;
-            }
-
-                button.drugorzedny:hover {
-                    background: #d3d6dc;
-                }
+        button.drugorzedny:hover {
+            background: #d3d6dc;
+        }
 
         .ogloszenie {
             background: white;
             padding: 16px 18px;
             margin-bottom: 12px;
             border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
 
-            .ogloszenie h3 {
-                margin: 0 0 6px 0;
-            }
+        .ogloszenie h3 {
+            margin: 0 0 6px 0;
+        }
 
         button.usun {
             background: #fdecea;
@@ -217,9 +274,9 @@
             margin: 0;
         }
 
-            button.usun:hover {
-                background: #f5c2c0;
-            }
+        button.usun:hover {
+            background: #f5c2c0;
+        }
 
         .opis {
             margin: 8px 0 10px 0;
@@ -269,45 +326,44 @@
             display: block;
         }
 
-        /* Formularz dodawania */
         .formularz-box {
             display: none;
         }
 
-            .formularz-box.otwarty {
-                display: block;
-            }
+        .formularz-box.otwarty {
+            display: block;
+        }
 
-            .formularz-box h2 {
-                margin: 0 0 14px 0;
-                font-size: 20px;
-            }
+        .formularz-box h2 {
+            margin: 0 0 14px 0;
+            font-size: 20px;
+        }
 
         .pole {
             margin-bottom: 14px;
         }
 
-            .pole label {
-                display: block;
-                font-weight: bold;
-                margin-bottom: 6px;
-            }
+        .pole label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
 
-            .pole input,
-            .pole select,
-            .pole textarea {
-                width: 100%;
-                padding: 8px 10px;
-                border: 1px solid #c9ccd3;
-                border-radius: 4px;
-                font-family: inherit;
-                font-size: 15px;
-            }
+        .pole input,
+        .pole select,
+        .pole textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #c9ccd3;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 15px;
+        }
 
-            .pole textarea {
-                min-height: 110px;
-                resize: vertical;
-            }
+        .pole textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
 
         .podpowiedz {
             font-size: 13px;
@@ -315,9 +371,9 @@
             margin-top: 4px;
         }
 
-            .podpowiedz.blad {
-                color: #c0392b;
-            }
+        .podpowiedz.blad {
+            color: #c0392b;
+        }
 
         .komunikat {
             padding: 10px 12px;
@@ -327,23 +383,18 @@
             display: none;
         }
 
-            .komunikat.blad {
-                display: block;
-                background: #fdecea;
-                color: #9b1c1c;
-                border: 1px solid #f5c2c0;
-            }
-
-            .komunikat.ok {
-                display: block;
-                background: #e8f6ec;
-                color: #1e6b34;
-                border: 1px solid #b9e2c4;
-            }
+        .komunikat.blad {
+            display: block;
+            background: #fdecea;
+            color: #9b1c1c;
+            border: 1px solid #f5c2c0;
+        }
 
         @media (max-width: 780px) {
             .top-bar {
                 padding: 12px 20px;
+                flex-wrap: wrap;
+                gap: 10px;
             }
 
             .page-layout {
@@ -362,23 +413,32 @@
                 flex-wrap: wrap;
             }
 
-                .lista-filtrow button {
-                    width: auto;
-                }
+            .lista-filtrow button {
+                width: auto;
+            }
         }
     </style>
 </head>
+
 <body>
 
     <div class="top-bar">
-        <div class="logo-section" onclick="window.location.reload()">
+        <a class="logo-section" href="/ogloszenia">
             <div class="logo-badge">🦉</div>
             <div class="logo-text">Study<span>Student</span></div>
+        </a>
+
+        <nav class="nav-tabs">
+            <a href="/ogloszenia" class="aktywna">Ogłoszenia</a>
+            <a href="/profil">Mój profil</a>
+        </nav>
+
+        <div class="auth-nav" id="auth-nav">
+            <a href="/logowanie" class="btn-nav">Zaloguj się</a>
         </div>
     </div>
 
     <div class="page-layout">
-        <!-- Boczny pasek filtrowania -->
         <aside class="sidebar">
             <div class="filtr-box">
                 <h2>Filtrowanie</h2>
@@ -388,7 +448,8 @@
                     <div class="lista-filtrow" id="kontener-kategorii">
                         <button class="aktywny" data-kat="" onclick="wybierzKategorie('')">Wszystkie</button>
                         <button data-kat="Nauka" onclick="wybierzKategorie('Nauka')">Nauka</button>
-                        <button data-kat="Wspolne wyjscie" onclick="wybierzKategorie('Wspolne wyjscie')">Wspolne wyjscie</button>
+                        <button data-kat="Wspolne wyjscie" onclick="wybierzKategorie('Wspolne wyjscie')">Wspolne
+                            wyjscie</button>
                     </div>
                 </div>
 
@@ -401,14 +462,12 @@
             </div>
         </aside>
 
-        <!-- Główna treść -->
         <main class="main-content">
             <div class="naglowek-tablicy">
                 <h1>Tablica Ogłoszeń</h1>
                 <button id="btn-dodaj" onclick="przelaczFormularz()">Dodaj ogłoszenie</button>
             </div>
 
-            <!-- Formularz dodawania ogłoszenia -->
             <div class="formularz-box" id="formularz">
                 <h2>Nowe ogłoszenie</h2>
 
@@ -459,23 +518,29 @@
             'Wspolne wyjscie': ['Impreza', 'Sport'],
         };
 
-        // Tryb administratora: włącza się, gdy adres strony kończy się na /admin
         const CZY_ADMIN = window.location.pathname.replace(/\/+$/, '') === '/admin';
-
         const MIN_OPIS = 20;
         const MAX_OPIS = 1000;
 
         let wybranaKategoria = "";
         let wybranyTag = "";
 
-        // Zamienia tekst na bezpieczny dla HTML (ochrona przed wstrzyknięciem kodu)
         function esc(tekst) {
             const d = document.createElement('div');
             d.textContent = tekst == null ? "" : String(tekst);
             return d.innerHTML;
         }
 
-        /* ---------- Filtrowanie ---------- */
+        async function sprawdzSesje() {
+            try {
+                const odp = await fetch('/api/profil');
+                if (!odp.ok) return;
+                const profil = await odp.json();
+                document.getElementById('auth-nav').innerHTML = `
+                        <a href="/profil" class="avatar-pill">${esc(profil.imie_nazwisko)}</a>
+                    `;
+            } catch (e) { }
+        }
 
         function wybierzKategorie(kat) {
             wybranaKategoria = kat;
@@ -521,14 +586,11 @@
 
         async function pobierzOgloszenia() {
             let params = new URLSearchParams();
-
             if (wybranaKategoria) params.append('kategoria', wybranaKategoria);
             if (wybranyTag) params.append('tag', wybranyTag);
 
             let url = '/api/ogloszenia';
-            if (params.toString()) {
-                url += '?' + params.toString();
-            }
+            if (params.toString()) url += '?' + params.toString();
 
             const tablica = document.getElementById('tablica');
 
@@ -543,7 +605,6 @@
             }
 
             document.getElementById('status-filtrow').innerText = `Aktywne filtry — Kategoria: ${wybranaKategoria || 'Wszystkie'}, Tag: ${wybranyTag || 'Wszystkie'}`;
-
             tablica.innerHTML = "";
 
             if (dane.length === 0) {
@@ -556,37 +617,29 @@
                 const element = document.createElement('div');
                 element.className = 'ogloszenie';
                 element.innerHTML = `
-                            ${CZY_ADMIN ? `<button class="usun" onclick="usunOgloszenie(${Number(ogloszenie.id)})">Usuń</button>` : ''}
-                            <h3>${esc(ogloszenie.tytul)}</h3>
-                            <p class="opis">${esc(ogloszenie.opis)}</p>
-                            <p class="kategoria">Kategoria: <strong>${esc(ogloszenie.kategoria)}</strong></p>
-                            <span class="tag">#${esc(ogloszenie.tag)}</span>
-                            <span class="forma-badge">${esc(formaTekst)}</span>
-                            <span class="data">Dodano: ${esc(ogloszenie.data_publikacji)}</span>
-                        `;
+                        ${CZY_ADMIN ? `<button class="usun" onclick="usunOgloszenie(${Number(ogloszenie.id)})">Usuń</button>` : ''}
+                        <h3>${esc(ogloszenie.tytul)}</h3>
+                        <p class="opis">${esc(ogloszenie.opis)}</p>
+                        <p class="kategoria">Kategoria: <strong>${esc(ogloszenie.kategoria)}</strong></p>
+                        <span class="tag">#${esc(ogloszenie.tag)}</span>
+                        <span class="forma-badge">${esc(formaTekst)}</span>
+                        <span class="data">Dodano: ${esc(ogloszenie.data_publikacji)}</span>
+                    `;
                 tablica.appendChild(element);
             });
         }
 
         async function usunOgloszenie(id) {
             if (!confirm("Na pewno usunąć to ogłoszenie? Tej operacji nie można cofnąć.")) return;
-
             try {
                 const odpowiedz = await fetch('/api/ogloszenia/' + id, { method: 'DELETE' });
-                if (!odpowiedz.ok) {
-                    let dane = null;
-                    try { dane = await odpowiedz.json(); } catch (e) { }
-                    alert((dane && typeof dane.detail === 'string') ? dane.detail : "Nie udało się usunąć ogłoszenia.");
-                }
+                if (!odpowiedz.ok) alert("Nie udało się usunąć ogłoszenia.");
             } catch (e) {
-                alert("Brak połączenia z serwerem. Spróbuj ponownie.");
+                alert("Brak połączenia z serwerem.");
                 return;
             }
-
             await pobierzOgloszenia();
         }
-
-        /* ---------- Formularz dodawania ---------- */
 
         function przelaczFormularz() {
             const formularz = document.getElementById('formularz');
@@ -635,14 +688,6 @@
             k.textContent = tekst;
         }
 
-        // Zamienia odpowiedź błędu z serwera na czytelny tekst
-        function tekstBledu(dane) {
-            if (!dane || !dane.detail) return "Nie udało się dodać ogłoszenia.";
-            if (typeof dane.detail === 'string') return dane.detail;
-            // Błąd walidacji (422) - lista problemów
-            return "Sprawdź wypełnione pola formularza.";
-        }
-
         async function dodajOgloszenie() {
             const opis = document.getElementById('pole-opis').value.trim();
             const tytul = document.getElementById('pole-tytul').value.trim();
@@ -675,11 +720,19 @@
                 if (!odpowiedz.ok) {
                     let dane = null;
                     try { dane = await odpowiedz.json(); } catch (e) { }
-                    pokazKomunikat('blad', tekstBledu(dane));
+                    if (odpowiedz.status === 401) {
+                        window.location.href = '/logowanie';
+                        return;
+                    }
+                    if (odpowiedz.status === 403) {
+                        alert(dane && dane.detail ? dane.detail : 'Uzupełnij profil przed dodaniem ogłoszenia.');
+                        window.location.href = '/profil';
+                        return;
+                    }
+                    pokazKomunikat('blad', (dane && typeof dane.detail === 'string') ? dane.detail : 'Nie udało się dodać ogłoszenia.');
                     return;
                 }
 
-                // Sukces: czyścimy formularz, zamykamy go i odświeżamy tablicę
                 document.getElementById('pole-tytul').value = "";
                 document.getElementById('pole-opis').value = "";
                 document.getElementById('pole-forma').value = "Stacjonarnie";
@@ -687,15 +740,17 @@
                 przelaczFormularz();
                 await pobierzOgloszenia();
             } catch (e) {
-                pokazKomunikat('blad', "Brak połączenia z serwerem. Spróbuj ponownie.");
+                pokazKomunikat('blad', "Brak połączenia z serwerem.");
             } finally {
                 przycisk.disabled = false;
             }
         }
 
+        sprawdzSesje();
         wypelnijKategorieFormularza();
         pobierzOgloszenia();
     </script>
 
 </body>
+
 </html>

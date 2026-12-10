@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StudyStudent - Mój profil</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background: #f5f7fb;
+            color: #111827;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Pasek nawigacyjny */
+        .top-bar {
+            background-color: #2c4a7c;
+            color: #ffffff;
+            padding: 12px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: #ffffff;
+            user-select: none;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, #007bff, #00d2ff);
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 3px 8px rgba(0, 123, 255, 0.4);
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+        }
+
+        .logo-text span {
+            color: #00d2ff;
+        }
+
+        .nav-tabs {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-tabs a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 15px;
+            font-weight: 600;
+            padding: 8px 4px;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-tabs a:hover {
+            color: #ffffff;
+        }
+
+        .nav-tabs a.aktywna {
+            color: #ffffff;
+            border-bottom-color: #00d2ff;
+        }
+
+        .user-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar-small {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-logout {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-logout:hover {
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        /* Główna zawartość */
+        .container {
+            width: 100%;
+            max-width: 1080px;
+            margin: 32px auto;
+            padding: 0 24px;
+            flex: 1;
+        }
+
+        .page-header {
+            margin-bottom: 24px;
+        }
+
+        .page-header h1 {
+            margin: 0 0 4px 0;
+            font-size: 28px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .page-header p {
+            margin: 0;
+            font-size: 15px;
+            color: #64748b;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
+            padding: 28px;
+        }
+
+        /* Lewa karta podglądu */
+        .sidebar-card {
+            text-align: center;
+            padding: 28px 20px;
+        }
+
+        .avatar-large {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            color: #2c4a7c;
+            font-size: 30px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px auto;
+        }
+
+        .sidebar-name {
+            margin: 0 0 4px 0;
+            font-size: 20px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .sidebar-meta {
+            margin: 0 0 14px 0;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .status-badge.ok {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status-badge.niekompletny {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .side-menu {
+            border-top: 1px solid #f1f5f9;
+            padding-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            text-align: left;
+        }
+
+        .side-menu a {
+            display: block;
+            padding: 10px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .side-menu a.active {
+            background: #eef3fb;
+            color: #2c4a7c;
+        }
+
+        .side-menu a:hover:not(.active) {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        /* Prawa karta formularza */
+        .form-card h2 {
+            margin: 0 0 4px 0;
+            font-size: 20px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .form-subtitle {
+            margin: 0 0 24px 0;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .fields-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px 20px;
+            margin-bottom: 22px;
+        }
+
+        .pole-full {
+            grid-column: 1 / -1;
+        }
+
+        .pole label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 6px;
+        }
+
+        .pole input,
+        .pole select,
+        .pole textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            color: #0f172a;
+            background: #ffffff;
+            outline: none;
+        }
+
+        .pole input:focus,
+        .pole select:focus,
+        .pole textarea:focus {
+            border-color: #2c4a7c;
+        }
+
+        .pole.blad input,
+        .pole.blad select,
+        .pole.blad textarea {
+            border-color: #dc2626;
+            background: #fef2f2;
+        }
+
+        .blad-tekst {
+            display: none;
+            color: #dc2626;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .pole.blad .blad-tekst {
+            display: block;
+        }
+
+        .section-label {
+            display: block;
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-bottom: 22px;
+        }
+
+        .checkbox-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #1e293b;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #2c4a7c;
+            cursor: pointer;
+        }
+
+        .pole-textarea {
+            margin-bottom: 24px;
+        }
+
+        .pole-textarea textarea {
+            min-height: 88px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .btn-cancel {
+            background: #ffffff;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-cancel:hover {
+            background: #f8fafc;
+        }
+
+        .btn-save {
+            background: #2c4a7c;
+            color: #ffffff;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-save:hover {
+            background: #1f3860;
+        }
+
+        .btn-save:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .komunikat {
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            margin-bottom: 18px;
+            display: none;
+        }
+
+        .komunikat.ok {
+            display: block;
+            background: #dcfce7;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+        }
+
+        .komunikat.blad {
+            display: block;
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+
+        /* Widok publiczny innego studenta */
+        .public-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .pref-tag {
+            background: #eef3fb;
+            color: #2c4a7c;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 820px) {
+            .top-bar {
+                padding: 12px 20px;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .fields-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="top-bar">
+        <a class="logo-section" href="/ogloszenia">
+            <div class="logo-badge">🦉</div>
+            <div class="logo-text">Study<span>Student</span></div>
+        </a>
+
+        <nav class="nav-tabs">
+            <a href="/ogloszenia">Ogłoszenia</a>
+            <a href="/profil" class="aktywna">Mój profil</a>
+        </nav>
+
+        <div class="user-pill">
+            <a href="/profil" class="avatar-small" id="nav-initials">--</a>
+            <button type="button" class="btn-logout" onclick="wyloguj()">Wyloguj</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1 id="page-title">Mój profil</h1>
+            <p id="page-subtitle">Uzupełnij swoje dane i daj się poznać innym studentom.</p>
+        </div>
+
+        <div class="profile-grid">
+            <!-- Lewa kolumna: Karta podglądu -->
+            <aside class="card sidebar-card">
+                <div class="avatar-large" id="card-initials">--</div>
+                <h2 class="sidebar-name" id="card-name">Ładowanie...</h2>
+                <p class="sidebar-meta" id="card-meta"></p>
+
+                <div id="card-status" class="status-badge niekompletny">Profil nieuzupełniony</div>
+
+                <div class="side-menu" id="side-menu">
+                    <a href="/profil" class="active">Dane profilowe</a>
+                </div>
+            </aside>
+
+            <!-- Prawa kolumna: Formularz edycji (lub podgląd publiczny innego studenta) -->
+            <section class="card form-card" id="right-panel">
+                <h2>Dane profilowe</h2>
+                <p class="form-subtitle">Informacje widoczne dla innych zalogowanych studentów.</p>
+
+                <div id="komunikat" class="komunikat" role="alert"></div>
+
+                <div class="fields-grid">
+                    <div class="pole pole-full" id="pole-imie_nazwisko">
+                        <label for="in-imie">Imię i nazwisko *</label>
+                        <input type="text" id="in-imie" maxlength="80">
+                        <div class="blad-tekst"></div>
+                    </div>
+
+                    <div class="pole" id="pole-kierunek">
+                        <label for="in-kierunek">Kierunek studiów *</label>
+                        <select id="in-kierunek"></select>
+                        <div class="blad-tekst"></div>
+                    </div>
+
+                    <div class="pole" id="pole-rok_studiow">
+                        <label for="in-rok">Rok studiów *</label>
+                        <select id="in-rok"></select>
+                        <div class="blad-tekst"></div>
+                    </div>
+                </div>
+
+                <div class="pole" id="pole-preferencje">
+                    <span class="section-label">Preferencje dotyczące nauki</span>
+                    <div class="checkbox-group" id="pref-group"></div>
+                    <div class="blad-tekst"></div>
+                </div>
+
+                <div class="pole pole-textarea" id="pole-o_mnie">
+                    <label for="in-omnie">O mnie (opcjonalnie)</label>
+                    <textarea id="in-omnie" maxlength="500"
+                        placeholder="Napisz kilka słów o sobie i swoich celach nauki..."></textarea>
+                    <div class="blad-tekst"></div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="anulujZmiany()">Anuluj</button>
+                    <button type="button" id="btn-zapisz" class="btn-save" onclick="zapiszProfil()">Zapisz
+                        zmiany</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>&copy; 2026 Study Student</footer>
+
+    <script>
+        const POLA_FORMULARZA = ['imie_nazwisko', 'kierunek', 'rok_studiow', 'preferencje', 'o_mnie'];
+        let ostatniZapisanyProfil = null;
+        let slownikiGlobalne = null;
+
+        function esc(tekst) {
+            const d = document.createElement('div');
+            d.textContent = tekst == null ? '' : String(tekst);
+            return d.innerHTML;
+        }
+
+        function wyliczInicjaly(imieNazwisko) {
+            const czesci = (imieNazwisko || '').trim().split(/\s+/).filter(Boolean);
+            if (czesci.length === 0) return '??';
+            if (czesci.length === 1) return czesci[0].slice(0, 2).toUpperCase();
+            return (czesci[0][0] + czesci[czesci.length - 1][0]).toUpperCase();
+        }
+
+        function etykietaRoku(rok) {
+            if (!slownikiGlobalne || !rok) return '';
+            const znaleziony = slownikiGlobalne.lata.find(l => l.wartosc === Number(rok));
+            return znaleziony ? znaleziony.etykieta : `${rok} rok`;
+        }
+
+        function pokazKomunikat(typ, tekst) {
+            const k = document.getElementById('komunikat');
+            k.className = 'komunikat' + (typ ? ' ' + typ : '');
+            k.textContent = tekst;
+        }
+
+        function wyczyscBledy() {
+            POLA_FORMULARZA.forEach(p => {
+                const el = document.getElementById('pole-' + p);
+                if (!el) return;
+                el.classList.remove('blad');
+                const txt = el.querySelector('.blad-tekst');
+                if (txt) txt.textContent = '';
+            });
+        }
+
+        function oznaczBledy(bledy) {
+            let pierwsze = null;
+            Object.keys(bledy).forEach(pole => {
+                const el = document.getElementById('pole-' + pole);
+                if (!el) return;
+                el.classList.add('blad');
+                const txt = el.querySelector('.blad-tekst');
+                if (txt) txt.textContent = bledy[pole];
+                if (!pierwsze) pierwsze = el;
+            });
+            if (pierwsze) {
+                const inp = pierwsze.querySelector('input, select, textarea');
+                if (inp) inp.focus();
+            }
+        }
+
+        function aktualizujLewaKarte(profil) {
+            const inicjaly = wyliczInicjaly(profil.imie_nazwisko);
+            document.getElementById('card-initials').textContent = inicjaly;
+            document.getElementById('card-name').textContent = profil.imie_nazwisko || 'Student';
+
+            const kier = profil.kierunek || '';
+            const rok = etykietaRoku(profil.rok_studiow);
+            document.getElementById('card-meta').textContent = [kier, rok].filter(Boolean).join(' • ') || 'Uzupełnij dane studiów';
+
+            const badge = document.getElementById('card-status');
+            if (profil.uzupelniony) {
+                badge.className = 'status-badge ok';
+                badge.textContent = '✓ Profil uzupełniony';
+            } else {
+                badge.className = 'status-badge niekompletny';
+                badge.textContent = '! Profil nieuzupełniony';
+            }
+        }
+
+        function wypelnijSelect(id, opcje, placeholder) {
+            const sel = document.getElementById(id);
+            sel.innerHTML = '';
+            const pusta = document.createElement('option');
+            pusta.value = '';
+            pusta.textContent = placeholder;
+            sel.appendChild(pusta);
+
+            opcje.forEach(o => {
+                const opt = document.createElement('option');
+                if (typeof o === 'object') {
+                    opt.value = o.wartosc;
+                    opt.textContent = o.etykieta;
+                } else {
+                    opt.value = o;
+                    opt.textContent = o;
+                }
+                sel.appendChild(opt);
+            });
+        }
+
+        function zbudujPreferencjeCheckboxy(opcje) {
+            const kontener = document.getElementById('pref-group');
+            kontener.innerHTML = '';
+            opcje.forEach(forma => {
+                const label = document.createElement('label');
+                label.className = 'checkbox-item';
+                const cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.name = 'preferencje';
+                cb.value = forma;
+                label.appendChild(cb);
+                label.appendChild(document.createTextNode(forma));
+                kontener.appendChild(label);
+            });
+        }
+
+        function wypelnijFormularz(profil) {
+            document.getElementById('in-imie').value = profil.imie_nazwisko || '';
+            document.getElementById('in-kierunek').value = profil.kierunek || '';
+            document.getElementById('in-rok').value = profil.rok_studiow || '';
+            document.getElementById('in-omnie').value = profil.o_mnie || '';
+
+            const zaznaczone = new Set(profil.preferencje || []);
+            document.querySelectorAll('input[name="preferencje"]').forEach(cb => {
+                cb.checked = zaznaczone.has(cb.value);
+            });
+        }
+
+        function anulujZmiany() {
+            wyczyscBledy();
+            pokazKomunikat('', '');
+            if (ostatniZapisanyProfil) {
+                wypelnijFormularz(ostatniZapisanyProfil);
+            }
+        }
+
+        async function zapiszProfil() {
+            wyczyscBledy();
+            pokazKomunikat('', '');
+
+            const rokTekst = document.getElementById('in-rok').value;
+            const wybranePref = Array.from(document.querySelectorAll('input[name="preferencje"]:checked')).map(cb => cb.value);
+
+            const dane = {
+                imie_nazwisko: document.getElementById('in-imie').value,
+                kierunek: document.getElementById('in-kierunek').value || null,
+                rok_studiow: rokTekst ? Number(rokTekst) : null,
+                preferencje: wybranePref,
+                o_mnie: document.getElementById('in-omnie').value,
+            };
+
+            const btn = document.getElementById('btn-zapisz');
+            btn.disabled = true;
+
+            try {
+                const odp = await fetch('/api/profil', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dane),
+                });
+
+                const wynik = await odp.json();
+                if (!odp.ok) {
+                    const detail = wynik && wynik.detail;
+                    if (detail && typeof detail === 'object' && detail.bledne_pola) {
+                        oznaczBledy(detail.bledne_pola);
+                        pokazKomunikat('blad', detail.komunikat || 'Popraw zaznaczone pola formularza.');
+                    } else {
+                        pokazKomunikat('blad', typeof detail === 'string' ? detail : 'Nie udało się zapisać profilu.');
+                    }
+                    return;
+                }
+
+                ostatniZapisanyProfil = wynik.profil;
+                aktualizujLewaKarte(wynik.profil);
+                document.getElementById('nav-initials').textContent = wyliczInicjaly(wynik.profil.imie_nazwisko);
+                pokazKomunikat('ok', wynik.message || 'Profil zapisany');
+            } catch (e) {
+                pokazKomunikat('blad', 'Brak połączenia z serwerem.');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function renderujWidokPubliczny(profil) {
+            document.getElementById('page-title').textContent = 'Profil studenta';
+            document.getElementById('page-subtitle').textContent = 'Poznaj osoby ze społeczności Study Student.';
+            document.getElementById('side-menu').innerHTML = '<a href="/ogloszenia">← Wróć do ogłoszeń</a>';
+            aktualizujLewaKarte(profil);
+
+            const prefHtml = (profil.preferencje && profil.preferencje.length)
+                ? profil.preferencje.map(p => `<span class="pref-tag">${esc(p)}</span>`).join('')
+                : '<span style="color:#64748b;font-size:14px;">Brak wybranych preferencji</span>';
+
+            document.getElementById('right-panel').innerHTML = `
+                    <h2>Informacje o studencie</h2>
+                    <p class="form-subtitle">Adres e-mail użytkownika pozostaje prywatny.</p>
+
+                    <div class="fields-grid">
+                        <div>
+                            <div style="font-size:13px;color:#64748b;margin-bottom:4px;">Kierunek</div>
+                            <div style="font-weight:700;font-size:15px;">${esc(profil.kierunek || 'Nie podano')}</div>
+                        </div>
+                        <div>
+                            <div style="font-size:13px;color:#64748b;margin-bottom:4px;">Rok studiów</div>
+                            <div style="font-weight:700;font-size:15px;">${esc(etykietaRoku(profil.rok_studiow) || 'Nie podano')}</div>
+                        </div>
+                    </div>
+
+                    <span class="section-label">Preferencje nauki</span>
+                    <div class="public-badges">${prefHtml}</div>
+
+                    <span class="section-label">O mnie</span>
+                    <p style="margin:0;font-size:14px;color:#334155;line-height:1.5;">
+                        ${esc(profil.o_mnie || 'Student nie dodał jeszcze opisu.')}
+                    </p>
+                `;
+        }
+
+        async function wyloguj() {
+            await fetch('/api/wyloguj', { method: 'POST' });
+            window.location.href = '/logowanie';
+        }
+
+        async function start() {
+            try {
+                slownikiGlobalne = await (await fetch('/api/slowniki')).json();
+                const params = new URLSearchParams(window.location.search);
+                const publicznyEmail = params.get('email');
+
+                let mojProfil = null;
+                const odpMoj = await fetch('/api/profil');
+                if (odpMoj.ok) {
+                    mojProfil = await odpMoj.json();
+                    document.getElementById('nav-initials').textContent = wyliczInicjaly(mojProfil.imie_nazwisko);
+                }
+
+                if (publicznyEmail && (!mojProfil || mojProfil.email !== publicznyEmail)) {
+                    const odpPub = await fetch('/api/profil/publiczny?email=' + encodeURIComponent(publicznyEmail));
+                    if (!odpPub.ok) {
+                        document.getElementById('right-panel').innerHTML = '<p>Nie znaleziono profilu studenta.</p>';
+                        return;
+                    }
+                    renderujWidokPubliczny(await odpPub.json());
+                    return;
+                }
+
+                if (!mojProfil) {
+                    window.location.href = '/logowanie';
+                    return;
+                }
+
+                wypelnijSelect('in-kierunek', slownikiGlobalne.kierunki, 'Wybierz kierunek...');
+                wypelnijSelect('in-rok', slownikiGlobalne.lata, 'Wybierz rok...');
+                zbudujPreferencjeCheckboxy(slownikiGlobalne.preferencje);
+
+                ostatniZapisanyProfil = mojProfil;
+                wypelnijFormularz(mojProfil);
+                aktualizujLewaKarte(mojProfil);
+            } catch (e) {
+                pokazKomunikat('blad', 'Nie udało się wczytać profilu.');
+            }
+        }
+
+        start();
+    </script>
+</body>
+
+</html>
