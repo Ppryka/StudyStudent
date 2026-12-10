@@ -1,4 +1,3 @@
-import hashlib
 import json
 import os
 from datetime import datetime, timedelta
@@ -21,7 +20,6 @@ PLIK_PROFILI = os.path.join(BASE_DIR, "profile.json")
 AKTYWNY_EMAIL: Optional[str] = None
 
 
-
 KIERUNKI = [
     "Informatyka",
     "Matematyka",
@@ -42,17 +40,11 @@ LATA_STUDIOW = [
 FORMY_PREFERENCJI = ["Stacjonarnie", "Online", "Hybrydowo"]
 
 
-def hashuj_haslo(haslo: str) -> str:
-    return hashlib.sha256(haslo.encode("utf-8")).hexdigest()
-
-
-
-
 DOMYSLNE_PROFILE = [
     {
         "imie_nazwisko": "Anna Kowalska",
         "email": "anna@student.agh.edu.pl",
-        "haslo_hash": hashuj_haslo("haslo123"),
+        "haslo": "haslo123",
         "kierunek": "Informatyka",
         "rok_studiow": 2,
         "preferencje": ["Stacjonarnie", "Hybrydowo"],
@@ -62,7 +54,7 @@ DOMYSLNE_PROFILE = [
     {
         "imie_nazwisko": "Marek Nowak",
         "email": "marek@student.agh.edu.pl",
-        "haslo_hash": hashuj_haslo("haslo123"),
+        "haslo": "haslo123",
         "kierunek": "Informatyka",
         "rok_studiow": 2,
         "preferencje": ["Online"],
@@ -118,7 +110,7 @@ def bezpieczny_profil_wlasny(profil: dict) -> dict:
 
 
 def bezpieczny_profil_publiczny(profil: dict) -> dict:
-    """Widok publiczny: BEZ adresu e-mail i hasła."""
+
     return {
         "imie_nazwisko": profil.get("imie_nazwisko", ""),
         "kierunek": profil.get("kierunek"),
@@ -151,33 +143,6 @@ class ProfilWejscie(BaseModel):
     rok_studiow: Optional[int] = None
     preferencje: List[str] = []
     o_mnie: Optional[str] = ""
-
-
-def waliduj_profil(dane: ProfilWejscie) -> dict:
-    bledy = {}
-
-    if not (dane.imie_nazwisko or "").strip():
-        bledy["imie_nazwisko"] = "Imię i nazwisko jest wymagane."
-
-    if not dane.kierunek:
-        bledy["kierunek"] = "Kierunek studiów jest wymagany."
-    elif dane.kierunek not in KIERUNKI:
-        bledy["kierunek"] = "Wybierz kierunek ze słownika."
-
-    if dane.rok_studiow is None:
-        bledy["rok_studiow"] = "Rok studiów jest wymagany."
-    elif not (1 <= dane.rok_studiow <= 5):
-        bledy["rok_studiow"] = "Rok studiów musi mieścić się w zakresie 1-5."
-
-    for pref in dane.preferencje:
-        if pref not in FORMY_PREFERENCJI:
-            bledy["preferencje"] = "Nieprawidłowa preferencja nauki."
-            break
-
-    if dane.o_mnie and len(dane.o_mnie.strip()) > 500:
-        bledy["o_mnie"] = "Opis może mieć maksymalnie 500 znaków."
-
-    return bledy
 
 
 # ---------------------------------------------------------------------------
@@ -226,7 +191,7 @@ def zarejestruj(dane: RejestracjaWejscie):
     nowy_profil = {
         "imie_nazwisko": imie,
         "email": email,
-        "haslo_hash": hashuj_haslo(dane.haslo),
+        "haslo": dane.haslo,
         "kierunek": None,
         "rok_studiow": None,
         "preferencje": [],
@@ -250,7 +215,7 @@ def zaloguj(dane: LogowanieWejscie):
     email = dane.email.strip().lower()
     profil = znajdz_profil_po_emailu(email)
 
-    if not profil or profil.get("haslo_hash") != hashuj_haslo(dane.haslo):
+    if not profil or profil.get("haslo") != dane.haslo:
         raise HTTPException(
             status_code=401,
             detail="Nieprawidłowy adres e-mail lub hasło.",
@@ -293,17 +258,7 @@ def zapisz_moj_profil(dane: ProfilWejscie):
     if not profil:
         raise HTTPException(status_code=401, detail="Brak aktywnej sesji. Zaloguj się.")
 
-    bledy = waliduj_profil(dane)
-    if bledy:
-        raise HTTPException(
-            status_code=400,
-            detail={
-                "komunikat": "Popraw zaznaczone pola formularza.",
-                "bledne_pola": bledy,
-            },
-        )
-
-    profil["imie_nazwisko"] = dane.imie_nazwisko.strip()
+    profil["imie_nazwisko"] = (dane.imie_nazwisko or "").strip()
     profil["kierunek"] = dane.kierunek
     profil["rok_studiow"] = dane.rok_studiow
     profil["preferencje"] = list(dict.fromkeys(dane.preferencje))

@@ -2,7 +2,7 @@
   {
     "imie_nazwisko": "Anna Kowalska",
     "email": "anna@student.agh.edu.pl",
-    "haslo_hash": "a15f8ae07675bfb96e084bfb4f52fb2c22091061aae86e0eb76a55f4e52dd74e",
+    "haslo": "haslo123",
     "kierunek": "Informatyka",
     "rok_studiow": 2,
     "preferencje": [
@@ -15,37 +15,13 @@
   {
     "imie_nazwisko": "Marek Nowak",
     "email": "marek@student.agh.edu.pl",
-    "haslo_hash": "a15f8ae07675bfb96e084bfb4f52fb2c22091061aae86e0eb76a55f4e52dd74e",
+    "haslo": "haslo123",
     "kierunek": "Informatyka",
     "rok_studiow": 2,
     "preferencje": [
       "Online"
     ],
     "o_mnie": "Szukam partnerów do powtórek z algorytmów i matematyki.",
-    "uzupelniony": true
-  },
-  {
-    "imie_nazwisko": "123 123",
-    "email": "123@student.agh.edu.pl",
-    "haslo_hash": "96cae35ce8a9b0244178bf28e4966c2ce1b8385723a96a6b838858cdd6ca0a1e",
-    "kierunek": "Informatyka",
-    "rok_studiow": 2,
-    "preferencje": [
-      "Online"
-    ],
-    "o_mnie": "",
-    "uzupelniony": true
-  },
-  {
-    "imie_nazwisko": "1111 1111",
-    "email": "111@student.agh.edu.pl",
-    "haslo_hash": "96cae35ce8a9b0244178bf28e4966c2ce1b8385723a96a6b838858cdd6ca0a1e",
-    "kierunek": "Fizyka",
-    "rok_studiow": 1,
-    "preferencje": [
-      "Stacjonarnie"
-    ],
-    "o_mnie": "",
     "uzupelniony": true
   }
 ]
