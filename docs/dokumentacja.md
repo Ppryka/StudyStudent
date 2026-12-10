@@ -46,7 +46,7 @@ Feature: Profil studenta
 
   Scenario: Zapis preferencji nauki
     Given student z zapisanym profilem
-    When zaznaczy preferencje nauki (forma)) i zapisze zmiany
+    When zaznaczy preferencje nauki (forma) i zapisze zmiany
     Then preferencje są widoczne w publicznym podglądzie profilu
 
 ```
