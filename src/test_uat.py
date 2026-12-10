@@ -97,7 +97,7 @@ def srodowisko_uat():
 
 
 def test_pelny_scenariusz_biznesowy_uat():
-    tytul_ogloszenia = "Wspólna nauka analizy matematycznej UAT"
+    tytul_ogloszenia = "Wspólna nauka analizy matematycznej"
     opis_ogloszenia = (
         "Szukam studenta z II roku do wspólnego przerobienia granic, pochodnych i całek przed kolokwium."
     )
