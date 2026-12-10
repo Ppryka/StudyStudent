@@ -39,20 +39,16 @@ Feature: Profil studenta
     When wybierze uczelnię i kierunek ze słownika, poda rok studiów od 1 do 5 i zapisze formularz
     Then system zapisuje profil i wyświetla komunikat "Profil zapisany"
 
-  Scenario: Brak wymaganego pola uczelni
+  Scenario: Brak wymaganego pola kierunek studiów
     Given zalogowany student w formularzu profilu
-    When spróbuje zapisać formularz bez wybranej uczelni
-    Then system nie zapisuje zmian i oznacza pole "Uczelnia" jako wymagane
+    When spróbuje zapisać formularz bez wybranego kierunku studiów
+    Then system nie zapisuje zmian i oznacza pole "Kierunek studiów" jako wymagane
 
   Scenario: Zapis preferencji nauki
     Given student z zapisanym profilem
-    When zaznaczy preferencje nauki (forma, pora dnia, styl nauki) i zapisze zmiany
+    When zaznaczy preferencje nauki (forma)) i zapisze zmiany
     Then preferencje są widoczne w publicznym podglądzie profilu
 
-  Scenario: Ochrona danych kontaktowych w podglądzie publicznym
-    Given inny zalogowany student
-    When otworzy publiczny profil studenta
-    Then widzi imię, uczelnię, kierunek, rok i preferencje, a adres e-mail nie jest wyświetlany
 ```
 
 ### US-02 – Dodanie ogłoszenia nauki
