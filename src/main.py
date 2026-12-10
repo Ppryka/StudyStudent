@@ -99,7 +99,6 @@ def znajdz_profil_po_emailu(email: Optional[str]) -> Optional[dict]:
 
 
 def czy_profil_uzupelniony(profil: dict) -> bool:
-    """Profil uzupełniony = wypełnione kierunek i rok studiów."""
     return bool(
         profil.get("kierunek")
         and profil.get("rok_studiow")

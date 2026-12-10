@@ -35,5 +35,17 @@
     ],
     "o_mnie": "",
     "uzupelniony": true
+  },
+  {
+    "imie_nazwisko": "1111 1111",
+    "email": "111@student.agh.edu.pl",
+    "haslo_hash": "96cae35ce8a9b0244178bf28e4966c2ce1b8385723a96a6b838858cdd6ca0a1e",
+    "kierunek": "Fizyka",
+    "rok_studiow": 1,
+    "preferencje": [
+      "Stacjonarnie"
+    ],
+    "o_mnie": "",
+    "uzupelniony": true
   }
 ]
